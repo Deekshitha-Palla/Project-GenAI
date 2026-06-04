@@ -9,22 +9,9 @@ client=OpenAI(
 )
 
 def run_chatbot():
-    """
-    A terminal chatbot that holds a coherent multi-turn conversation.
-
-    Your implementation should:
-    - Start with a system message that sets the assistant's behaviour.
-    - Maintain a `messages` list with alternating user/assistant turns.
-    - Append the assistant's reply to `messages` after each call.
-    - Resend the full history on every API call.
-    - Allow the user to type 'exit' or 'quit' to end the session.
-
-    Stretch:
-    - Add a '/reset' command that clears history so you can feel context loss live.
-    - Add a '/tokens' command that prints response.usage after the last call.
-    """
+    
     messages = [
-        {"role": "system", "content": "You are a helpful assistant."}
+        {"role": "system", "content": "You are a CREATIVE assistant."}
     ]
 
     print("Chat started. Type 'exit' to quit.\n")
