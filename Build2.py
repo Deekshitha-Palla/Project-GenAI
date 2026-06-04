@@ -1,5 +1,4 @@
 import os
-# from pyexpat.errors import messages
 from openai import OpenAI
 from dotenv import load_dotenv
 
@@ -50,19 +49,42 @@ def run_chatbot():
         messages.append({"role": "user", "content":user_input})     
         # TODO: call the API with the full messages list
         try:
-            response=client.chat.completions.create(model="openrouter/free",
-        messages=messages,temperature=1.2,top_p=0.95)
+            response=client.chat.completions.create(
+                model="openrouter/free",
+                messages=messages,
+                temperature=1.2,
+                top_p=0.95,
+                stream=True,
+                stream_options={"include_usage": True},
+            )
         except Exception as e:
             print("Error calling the API:try again", e)
             continue
+
+        print("[Assistant]: ", end="", flush=True)
+        reply = ""
+        usage = None
+        for chunk in response:
+            if hasattr(chunk, 'usage') and chunk.usage is not None:
+                usage = chunk.usage
+                continue
+            if not chunk.choices:
+                continue
+            token = chunk.choices[0].delta.content
+            if token is not None:
+                print(token, end="", flush=True)
+                reply+=token
+        print()
         # TODO: append the assistant turn to messages
-        reply=response.choices[0].message.content
         messages.append({"role": "assistant", "content":reply})  
         # TODO: print the reply
-        print(f"\nAssistant: {reply}")
-        used_total_tokens=response.usage.total_tokens
-        print(f"Tokens used: {response.usage.total_tokens}\n")
-        pass
+        if usage is not None:
+            used_total_tokens=usage.total_tokens
+            print(f"Prompt tokens:     {usage.prompt_tokens}")
+            print(f"Completion tokens: {usage.completion_tokens}")
+            print(f"Total tokens:      {usage.total_tokens}")
+        else:
+            print("Usage data unavailable")
 
 if __name__ == "__main__":
     run_chatbot()
