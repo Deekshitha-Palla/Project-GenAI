@@ -30,19 +30,3 @@ AI powered engineering is moving fast — from prompt design to orchestration to
 
 The project reveals itself as the weeks progress. Each week you add a new capability layer, and by Week 6 those layers compose into an agent you could actually hand to someone.
 
----
-
-## Weekly Roadmap
-
-### Week 1: LLM APIs, API-Key Safety & Conversation State
-
-Foundation week — get the fundamentals right so everything built on top of them is solid.
-
-Focus on:
-
-* Understanding LLM API mechanics: requests, responses, tokens, and how to read a response object properly.
-* Understanding chat templates: How the conversation is represented as system, assistant and user dialogues.
-* Strict API-key hygiene using `.env` files, `python-dotenv`, and `.gitignore` — keys that leak cost you more than just money.
-* Managing the stateless nature of LLM APIs by building manual, role-assigned conversation history from scratch.
-
-✅ *Deliverable*: A terminal chatbot that holds a coherent multi-turn conversation, with the API key loaded from the environment and never touching the source code.
